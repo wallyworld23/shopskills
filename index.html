@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSkills</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --card: #18181c;
+    --border: #2a2a32;
+    --orange: #f97316;
+    --amber: #fbbf24;
+    --green: #22c55e;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    font-size: 28px;
+  }
+  .logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .logo-text span { color: var(--orange); }
+  .hero {
+    padding: 48px 24px 32px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .section-label {
+    padding: 0 24px;
+    max-width: 640px;
+    margin: 0 auto 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .modules {
+    padding: 0 24px 60px;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .module-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+    transition: transform 0.15s, border-color 0.15s;
+    cursor: pointer;
+  }
+  .module-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--orange);
+  }
+  .module-card.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .module-icon {
+    font-size: 36px;
+  }
+  .module-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.5px;
+  }
+  .badge-new { background: #f97316; color: #fff; }
+  .badge-locked { background: #2a2a32; color: #666; }
+  .module-card h2 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .module-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .module-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .module-meta span { display: flex; align-items: center; gap: 5px; }
+  .coming-soon {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">🔨</div>
+  <div class="logo-text">Shop<span>Skills</span></div>
+</header>
+
+<div class="hero">
+  <h1>Learn it.<br><em>Lock it in.</em></h1>
+  <p>Bite-sized woodworking, construction, and production systems training. Built for the shop floor. Earn XP, master tools, level up.</p>
+</div>
+
+<div class="section-label">Power Tools</div>
+<div class="modules">
+
+  <a href="miter-saw/index.html" class="module-card">
+    <div class="module-top">
+      <div class="module-icon">⚙️</div>
+      <div class="module-badge badge-new">START HERE</div>
+    </div>
+    <h2>Miter Saw Basics</h2>
+    <p>Safety, parts, cut types, and proper technique. Master the most-used saw in the shop.</p>
+    <div class="module-meta">
+      <span>⏱ 10 min</span>
+      <span>⭐ 350 XP</span>
+      <span>📋 7 questions</span>
+    </div>
+  </a>
+
+  <div class="module-card locked">
+    <div class="module-top">
+      <div class="module-icon">🪚</div>
+      <div class="module-badge badge-locked">COMING SOON</div>
+    </div>
+    <h2>Table Saw Safety</h2>
+    <p>Ripping, crosscutting, blade height, and kickback prevention.</p>
+    <div class="module-meta">
+      <span>⏱ 12 min</span>
+      <span>⭐ 400 XP</span>
+    </div>
+  </div>
+
+  <div class="module-card locked">
+    <div class="module-top">
+      <div class="module-icon">🔩</div>
+      <div class="module-badge badge-locked">COMING SOON</div>
+    </div>
+    <h2>Fasteners & Joinery</h2>
+    <p>Nails, screws, bolts, and basic wood joints — when to use what.</p>
+    <div class="module-meta">
+      <span>⏱ 8 min</span>
+      <span>⭐ 300 XP</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
